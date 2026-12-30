@@ -1,0 +1,185 @@
+Make each photo with the prompt, save it under the name shown, and put it in a folder called dishes next to the website file.
+Edit any prompt so it matches how SORA really serves the dish.
+
+Photorealistic food photo of a whole Queen Margherita pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: queen-margherita.jpg
+
+Photorealistic food photo of a whole Evergreen Bliss pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: evergreen-bliss.jpg
+
+Photorealistic food photo of a whole Pepper & Pepper pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: pepper-pepper.jpg
+
+Photorealistic food photo of a whole Spicy Fire Feista pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: spicy-fire-feista.jpg
+
+Photorealistic food photo of a whole Pesto Pizza pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: pesto-pizza.jpg
+
+Photorealistic food photo of a whole Mushroom Mania pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: mushroom-mania.jpg
+
+Photorealistic food photo of a whole Cheese Paradise pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-paradise.jpg
+
+Photorealistic food photo of a whole Double Take pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: double-take.jpg
+
+Photorealistic food photo of a whole God Father pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: god-father.jpg
+
+Photorealistic food photo of a whole Bianca gourmet pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: bianca.jpg
+
+Photorealistic food photo of a whole Cream'O Pesto gourmet pizza on a round wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: creamo-pesto.jpg
+
+Photorealistic food photo of Open Cheese Garlic Bread, sliced, on a wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: open-cheese-garlic-bread.jpg
+
+Photorealistic food photo of Corn Jalapeño Garlic Bread, sliced, on a wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: corn-jalapeno-garlic-bread.jpg
+
+Photorealistic food photo of Paneer Tikka Garlic Bread, sliced, on a wooden board. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: paneer-tikka-garlic-bread.jpg
+
+Photorealistic food photo of Arrabita penne pasta in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: arrabita.jpg
+
+Photorealistic food photo of Alfredo penne pasta in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: alfredo.jpg
+
+Photorealistic food photo of Pesto Pasta penne pasta in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: pesto-pasta.jpg
+
+Photorealistic food photo of Aglio-E-Olio penne pasta in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: aglio-e-olio.jpg
+
+Photorealistic food photo of a Cheese Chutney Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-chutney-sandwich.jpg
+
+Photorealistic food photo of a Cheese Corn Mayo Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-corn-mayo-sandwich.jpg
+
+Photorealistic food photo of a Nutella Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: nutella-sandwich.jpg
+
+Photorealistic food photo of a Raspberry Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: raspberry-sandwich.jpg
+
+Photorealistic food photo of a Paneer Tikka Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: paneer-tikka-sandwich.jpg
+
+Photorealistic food photo of a Veg Club Sandwich, cut in half, on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: veg-club-sandwich.jpg
+
+Photorealistic food photo of a Super Aloo Tikki Burger in a sesame bun on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: super-aloo-tikki-burger.jpg
+
+Photorealistic food photo of a Mint Mayo Burger in a sesame bun on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: mint-mayo-burger.jpg
+
+Photorealistic food photo of a Cheese Burst Burger in a sesame bun on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-burst-burger.jpg
+
+Photorealistic food photo of a Sora Special Burger in a sesame bun on a wooden tray. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: sora-special-burger.jpg
+
+Photorealistic food photo of Salted Fries in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: salted-fries.jpg
+
+Photorealistic food photo of Tandoori Fries in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: tandoori-fries.jpg
+
+Photorealistic food photo of Lemon & Chilli Fries in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: lemon-chilli-fries.jpg
+
+Photorealistic food photo of Salted Wedges in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: salted-wedges.jpg
+
+Photorealistic food photo of Peri Peri Wedges in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: peri-peri-wedges.jpg
+
+Photorealistic food photo of Tandoori Wedges in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: tandoori-wedges.jpg
+
+Photorealistic food photo of Lemon & Chilli Wedges in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: lemon-chilli-wedges.jpg
+
+Photorealistic food photo of Cheezling Chips in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheezling-chips.jpg
+
+Photorealistic food photo of Tandoori Chips in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: tandoori-chips.jpg
+
+Photorealistic food photo of Minty Chips in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: minty-chips.jpg
+
+Photorealistic food photo of Classic Nachos with Tangy Salsa in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: classic-nachos-with-tangy-salsa.jpg
+
+Photorealistic food photo of Cheesy Nachos with Tangy Salsa in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheesy-nachos-with-tangy-salsa.jpg
+
+Photorealistic food photo of SORA's Crunchy Affair in a serving basket with a small dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: soras-crunchy-affair.jpg
+
+Photorealistic food photo of a Italian Rice Bowl in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: italian-rice-bowl.jpg
+
+Photorealistic food photo of a Paneer Paprika Rice Bowl in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: paneer-paprika-rice-bowl.jpg
+
+Photorealistic food photo of six Fried Veg Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: fried-veg-momo.jpg
+
+Photorealistic food photo of six Fried Paneer Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: fried-paneer-momo.jpg
+
+Photorealistic food photo of six Fried Cheese Corn Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: fried-cheese-corn-momo.jpg
+
+Photorealistic food photo of six Sigdi Veg Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: sigdi-veg-momo.jpg
+
+Photorealistic food photo of six Sigdi Paneer Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: sigdi-paneer-momo.jpg
+
+Photorealistic food photo of six Sigdi Cheese Corn Momos on a ceramic plate with red chutney. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: sigdi-cheese-corn-momo.jpg
+
+Photorealistic food photo of a Falafal Nourish Bowl in a wide ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: falafal-nourish-bowl.jpg
+
+Photorealistic food photo of Double Masala Maggi noodles in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: double-masala-maggi.jpg
+
+Photorealistic food photo of Punjabi Tadka Maggi noodles in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: punjabi-tadka-maggi.jpg
+
+Photorealistic food photo of Cheese Maggi noodles in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-maggi.jpg
+
+Photorealistic food photo of Cheese Chilli Garlic Maggi noodles in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-chilli-garlic-maggi.jpg
+
+Photorealistic food photo of Sora Special Maggi noodles in a ceramic bowl. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: sora-special-maggi.jpg
+
+Photorealistic food photo of Spring Rolls on a plate with a dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: spring-rolls.jpg
+
+Photorealistic food photo of Cheese Cigar Rolls on a plate with a dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: cheese-cigar-rolls.jpg
+
+Photorealistic food photo of Jalapeno Poppers on a plate with a dip. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: jalapeno-poppers.jpg
+
+Photorealistic food photo of a small ceramic bowl of Extra Cheese (Pizza / Pasta / Sides). Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: extra-cheese-pizza-pasta-sides.jpg
+
+Photorealistic food photo of a small ceramic bowl of Extra Cheese (Burger / Sandwich / Maggi). Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: extra-cheese-burger-sandwich-maggi.jpg
+
+Photorealistic food photo of a small ceramic bowl of Extra Dip / Sauce. Pure vegetarian. Top-down view, rustic wooden table, warm natural light, square 1:1, no text.
+Save as: extra-dip-sauce.jpg
