@@ -60,8 +60,13 @@ module.exports = async function handler(req, res) {
     res.setHeader('Access-Control-Max-Age', '86400');
     return res.status(204).end();
   }
+  if (req.method === 'GET') {
+    if (!process.env.TURNSTILE_SITE_KEY || !process.env.TURNSTILE_SECRET_KEY) return res.status(503).json({ error: 'Secure ordering is being set up.' });
+    return res.status(200).json({ siteKey: process.env.TURNSTILE_SITE_KEY });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
   if (!String(req.headers['content-type'] || '').startsWith('application/json')) return res.status(415).json({ error: 'Send a JSON request.' });
+  if (!process.env.TURNSTILE_SECRET_KEY || !process.env.TURNSTILE_SITE_KEY) return res.status(503).json({ error: 'Secure ordering is being set up. Please call SORA for now.' });
 
   const clientIp = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
   const nowMs = Date.now();
@@ -71,6 +76,12 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = req.body || {};
+    const captchaToken = cleanText(body.captchaToken, 2048);
+    if (!captchaToken) return res.status(403).json({ error: 'Complete the security check and try again.' });
+    const verificationBody = new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY, response: captchaToken, remoteip: clientIp });
+    const verificationResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: verificationBody });
+    const verification = await verificationResponse.json();
+    if (!verification.success || !ALLOWED_ORIGINS.has(`https://${verification.hostname}`)) return res.status(403).json({ error: 'Security check failed. Please try again.' });
     const name = cleanText(body.name, 80);
     const phone = cleanText(body.phone, 24);
     if (name.length < 2 || !/^[+\d][\d\s()-]{7,18}$/.test(phone)) return res.status(400).json({ error: 'Enter your name and a valid phone number.' });
