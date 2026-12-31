@@ -85,3 +85,6 @@ input,select,textarea{background:#fffdfa;color:#292723}
 dialog{background:#fffdfa;color:#292723}
 .binding{background:linear-gradient(135deg,#e5ded4,#d8d0c5);box-shadow:inset 0 0 0 1px #a99a8755,0 5px 0 #c9c1b7,0 30px 60px #55432b26}
 footer .lockup{color:#70412f}
+#tabs button{background:transparent;color:var(--ink)}
+#tabs button:hover{background:transparent;color:var(--gold)}
+#tabs button[aria-pressed=true]{background:transparent;color:var(--gold);border-color:var(--gold)}
