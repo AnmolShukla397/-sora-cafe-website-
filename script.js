@@ -1,5 +1,4 @@
-const WHATSAPP = ""; // e.g. "9198XXXXXXXX" sends orders and bookings to WhatsApp
-const TAX = 0.05;    // confirm with your accountant
+const INTAKE_API = "https://sora-cafe-beta.vercel.app/api/website-intake";
 const MENU = {"Pizza": [["Queen Margherita", 179], ["Evergreen Bliss", 249], ["Pepper & Pepper", 249], ["Spicy Fire Feista", 269], ["Pesto Pizza", 249], ["Mushroom Mania", 299], ["Cheese Paradise", 349], ["Double Take", 399], ["Paneer Tikka Pizza", 399], ["God Father", 299]], "Gourmet": [["Bianca", 499], ["Cream'O Pesto", 399]], "Garlic Bread": [["Open Cheese Garlic Bread", 179], ["Corn Jalapeño Garlic Bread", 199], ["Paneer Tikka Garlic Bread", 249]], "Pasta": [["Arrabita", 249], ["Alfredo", 249], ["Pesto Pasta", 249], ["Rosey", 249], ["Aglio-E-Olio", 299]], "Sandwich": [["Cheese Chutney Sandwich", 99], ["Cheese Corn Mayo Sandwich", 99], ["Nutella Sandwich", 99], ["Raspberry Sandwich", 99], ["Paneer Tikka Sandwich", 149], ["Veg Club Sandwich", 149]], "Burger": [["Super Aloo Tikki Burger", 79], ["Mint Mayo Burger", 99], ["Corn & Jalapeño Burger", 129], ["Cheese Burst Burger", 129], ["Sora Special Burger", 149]], "Siders": [["Salted Fries", 99], ["Peri Peri Fries", 129], ["Tandoori Fries", 129], ["Lemon & Chilli Fries", 129], ["Salted Wedges", 129], ["Peri Peri Wedges", 129], ["Tandoori Wedges", 129], ["Lemon & Chilli Wedges", 129], ["Cheezling Chips", 149], ["Tandoori Chips", 149], ["Minty Chips", 149], ["Classic Nachos with Tangy Salsa", 149], ["Cheesy Nachos with Tangy Salsa", 199], ["SORA's Crunchy Affair", 299]], "Rice Bowls": [["Italian Rice Bowl", 249], ["Paneer Paprika Rice Bowl", 249], ["Burrito Rice Bowl", 349]], "Momos": [["Fried Veg Momo", 99], ["Fried Paneer Momo", 129], ["Fried Cheese Corn Momo", 149], ["Sigdi Veg Momo", 129], ["Sigdi Paneer Momo", 149], ["Sigdi Cheese Corn Momo", 179]], "Hummus": [["Falafal Nourish Bowl", 399], ["Trio Hummus with Lavash", 299]], "Maggi": [["Double Masala Maggi", 99], ["Punjabi Tadka Maggi", 129], ["Cheese Maggi", 149], ["Cheese Chilli Garlic Maggi", 149], ["Sora Special Maggi", 179]], "Rolls": [["Spring Rolls", 149], ["Cheese Cigar Rolls", 179], ["Jalapeno Poppers", 149]], "Add-ons": [["Extra Cheese (Pizza / Pasta / Sides)", 50], ["Extra Cheese (Burger / Sandwich / Maggi)", 30], ["Extra Dip / Sauce", 30]]};
 // Dishes with a photo. Add more as "Dish name": "img/file.jpg"
 const PHOTOS = {
@@ -194,7 +193,7 @@ function render() {
   try { localStorage.setItem("sora-cart2", JSON.stringify(cart)); } catch {}
   const rows = Object.entries(cart), sub = total();
   $("#count").textContent = rows.reduce((s, [, q]) => s + q, 0);
-  $("#lines").innerHTML = rows.length ? rows.map(([n, q]) => `<div class="line"><span>${n}</span><button data-q="-1" data-n="${n}" aria-label="One less ${n}">−</button>${q}<button data-q="1" data-n="${n}" aria-label="One more ${n}">+</button></div>`).join("") + `<p>Subtotal ₹${sub}<br>Estimated tax ₹${(sub * TAX).toFixed(2)}<br><strong>Total ₹${(sub * (1 + TAX)).toFixed(2)}</strong></p>` : "<p>Your cart is empty. Add something from the menu.</p>";
+  $("#lines").innerHTML = rows.length ? rows.map(([n, q]) => `<div class="line"><span>${n}</span><button data-q="-1" data-n="${n}" aria-label="One less ${n}">−</button>${q}<button data-q="1" data-n="${n}" aria-label="One more ${n}">+</button></div>`).join("") + `<p><strong>Order total ₹${sub}</strong></p>` : "<p>Your cart is empty. Add something from the menu.</p>";
   $("#checkout").hidden = !rows.length;
 }
 document.addEventListener("click", e => {
@@ -204,18 +203,27 @@ document.addEventListener("click", e => {
 });
 $("#cartBtn").onclick = () => { render(); $("#cart").showModal(); };
 $("#close").onclick = () => $("#cart").close();
-const send = text => window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
 $("#checkout").onsubmit = e => {
   e.preventDefault();
   const c = Object.fromEntries(new FormData(e.target));
-  if (!WHATSAPP) { $("#lines").insertAdjacentHTML("beforeend", "<p><em>Demo mode: this order was not sent. Please call us.</em></p>"); return; }
-  send([...Object.entries(cart).map(([n, q]) => `${q} x ${n}`), `Subtotal ₹${total()}`, c.name, c.phone, c.mode, c.notes].join("\n"));
+  const button = $("#checkout button[type=submit]");
+  button.disabled = true; button.textContent = "Sending…";
+  fetch(INTAKE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "order", name: c.name, phone: c.phone, mode: c.mode, notes: c.notes, items: Object.entries(cart).map(([name, quantity]) => ({ name, quantity })) }) })
+    .then(async r => { const data = await r.json(); if (!r.ok) throw new Error(data.error || "Could not send your order."); return data; })
+    .then(data => { cart = {}; render(); $("#lines").insertAdjacentHTML("beforeend", '<p class="success" role="status">Thanks! Order ' + data.orderNumber + ' was sent to SORA. The team will call to confirm.</p>'); e.target.reset(); })
+    .catch(error => $("#lines").insertAdjacentHTML("beforeend", '<p class="error" role="alert">' + error.message + ' Please call <a href="tel:+916265577208">SORA</a>.</p>'))
+    .finally(() => { button.disabled = false; button.textContent = "Place order"; });
 };
 $("#book").onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  if (WHATSAPP) send(`Table for ${d.guests} on ${d.when}. ${d.name}, ${d.phone}`);
-  $("#bookMsg").textContent = WHATSAPP ? "Press send in WhatsApp to request your table." : "Demo mode: not sent. Please call to book.";
+  const button = $("#book button[type=submit]");
+  button.disabled = true; button.textContent = "Sending…";
+  fetch(INTAKE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "booking", name: d.name, phone: d.phone, when: d.when, guests: d.guests }) })
+    .then(async r => { const data = await r.json(); if (!r.ok) throw new Error(data.error || "Could not send your booking request."); return data; })
+    .then(() => { $("#bookMsg").textContent = "Thanks! Your booking request was sent to SORA. The team will call to confirm."; e.target.reset(); })
+    .catch(error => { $("#bookMsg").textContent = error.message + " Please call SORA to book."; })
+    .finally(() => { button.disabled = false; button.textContent = "Request table"; });
 };
 render();
 
