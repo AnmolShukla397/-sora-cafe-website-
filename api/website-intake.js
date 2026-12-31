@@ -57,7 +57,9 @@ function decodeValue(value) {
 }
 
 async function firestoreRequest(path, options = {}) {
-  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${path}?key=${API_KEY}`, {
+  const url = new URL(`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${path}`);
+  url.searchParams.set('key', API_KEY);
+  const response = await fetch(url, {
     ...options,
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
   });
