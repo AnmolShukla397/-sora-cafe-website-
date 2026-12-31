@@ -60,7 +60,7 @@ function normalizeName(value) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || '';
-  if (!isAllowedOrigin(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
+  if (!isAllowedOrigin(origin)) return res.status(403).json({ error: `Origin not allowed from ${origin || 'a missing Origin header'}.` });
   res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Cache-Control', 'no-store');
