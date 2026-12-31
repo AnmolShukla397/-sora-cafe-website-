@@ -20,6 +20,18 @@ function isAllowedOrigin(origin) {
   }
 }
 
+function requestOrigin(req) {
+  const origin = req.headers.origin;
+  if (origin) return origin;
+  const referer = req.headers.referer || req.headers.referrer;
+  if (!referer) return '';
+  try {
+    return new URL(referer).origin;
+  } catch {
+    return '';
+  }
+}
+
 function cleanText(value, maxLength) {
   return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
 }
@@ -59,7 +71,7 @@ function normalizeName(value) {
 }
 
 module.exports = async function handler(req, res) {
-  const origin = req.headers.origin || '';
+  const origin = requestOrigin(req);
   if (!isAllowedOrigin(origin)) return res.status(403).json({ error: `Origin not allowed from ${origin || 'a missing Origin header'}.` });
   res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Vary', 'Origin');
