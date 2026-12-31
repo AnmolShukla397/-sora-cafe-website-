@@ -10,6 +10,16 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 const rateLimit = new Map();
 
+function isAllowedOrigin(origin) {
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  try {
+    const url = new URL(origin);
+    return url.protocol === 'https:' && /^sora-cafe-website-[a-z0-9-]+\.vercel\.app$/i.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function cleanText(value, maxLength) {
   return typeof value === 'string' ? value.trim().slice(0, maxLength) : '';
 }
@@ -50,7 +60,7 @@ function normalizeName(value) {
 
 module.exports = async function handler(req, res) {
   const origin = req.headers.origin || '';
-  if (!ALLOWED_ORIGINS.has(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
+  if (!isAllowedOrigin(origin)) return res.status(403).json({ error: 'Origin not allowed.' });
   res.setHeader('Access-Control-Allow-Origin', origin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Cache-Control', 'no-store');
@@ -81,7 +91,7 @@ module.exports = async function handler(req, res) {
     const verificationBody = new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY, response: captchaToken, remoteip: clientIp });
     const verificationResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: verificationBody });
     const verification = await verificationResponse.json();
-    if (!verification.success || !ALLOWED_ORIGINS.has(`https://${verification.hostname}`)) return res.status(403).json({ error: 'Security check failed. Please try again.' });
+    if (!verification.success || !isAllowedOrigin(`https://${verification.hostname}`)) return res.status(403).json({ error: 'Security check failed. Please try again.' });
     const name = cleanText(body.name, 80);
     const phone = cleanText(body.phone, 24);
     if (name.length < 2 || !/^[+\d][\d\s()-]{7,18}$/.test(phone)) return res.status(400).json({ error: 'Enter your name and a valid phone number.' });
