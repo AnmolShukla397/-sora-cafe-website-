@@ -65,3 +65,23 @@ dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(27rem,100%);b
 
 .soon{position:absolute;inset:0;display:grid;place-content:center;padding:1rem;text-align:center;font:italic 1.15rem var(--d);color:#6b4a35}
 .binding{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+/* SORA operations palette */
+:root{--bg:#f3f1ed;--card:#fffdfa;--ink:#292723;--mute:#77736d;--gold:#94452b;--rule:#4c40321c;color-scheme:light}
+body{background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(#f3f1edee 72%,#f3f1ed00)}
+header>a{color:#70412f}
+nav a:hover{color:var(--gold)}
+button,.btn{color:#433a33;border-color:#74675c4d;background:#fffdfa}
+button:hover,.btn:hover,[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+:focus-visible{outline-color:#58705d}
+.pin,.hero{background:radial-gradient(circle at 50% 55%,#fffdfa 0,#eee9e1 48%,var(--bg) 78%)}
+.word{color:#35291f}
+#day .pin{background:#ebe8e2}
+article b,#index .lit{color:#94452b}
+.big span{opacity:.25}
+#tabs button[aria-pressed=true]{background:none;color:#94452b;border-color:#94452b}
+input,select,textarea{background:#fffdfa;color:#292723}
+dialog{background:#fffdfa;color:#292723}
+.binding{background:linear-gradient(135deg,#e5ded4,#d8d0c5);box-shadow:inset 0 0 0 1px #a99a8755,0 5px 0 #c9c1b7,0 30px 60px #55432b26}
+footer .lockup{color:#70412f}
