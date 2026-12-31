@@ -120,6 +120,8 @@ const book = $(".binding");
 book.tabIndex = 0; book.setAttribute("aria-label", "Menu book. Click the right side or press the right arrow for the next page, left for the previous page.");
 let down = null, swiped = false;
 const turn = next => next ? pf?.flipNext() : pf?.flipPrev();
+$("#prevPage").onclick = () => turn(false);
+$("#nextPage").onclick = () => turn(true);
 const rightHalf = e => { const r = book.getBoundingClientRect(); return e.clientX > r.left + r.width / 2; };
 book.addEventListener("pointerdown", e => { down = e.clientX; swiped = false; });
 book.addEventListener("pointerup", e => { const d = e.clientX - down; if (down !== null && Math.abs(d) > 50) { swiped = true; turn(d < 0); } down = null; });

@@ -88,3 +88,5 @@ footer .lockup{color:#70412f}
 #tabs button{background:transparent;color:var(--ink)}
 #tabs button:hover{background:transparent;color:var(--gold)}
 #tabs button[aria-pressed=true]{background:transparent;color:var(--gold);border-color:var(--gold)}
+
+.turn{max-width:min(920px,calc((100svh - 11rem)*1.44));margin:.7rem auto 0;display:flex;justify-content:space-between;gap:.6rem}.turn button{width:2.25rem;height:2.25rem;padding:0;border-color:#74675c40;background:transparent;color:var(--ink);font-size:1.2rem;line-height:1}.turn button:hover{background:#94452b;color:#fff;border-color:#94452b}
