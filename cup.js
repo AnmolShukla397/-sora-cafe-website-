@@ -43,7 +43,7 @@ function makeCup(box) {
   // three soft wisps of steam
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d"), grad = g.createRadialGradient(32,32,0,32,32,32);
-  grad.addColorStop(0, "#fff6"); grad.addColorStop(1, "#fff0"); g.fillStyle = grad; g.fillRect(0,0,64,64);
+  grad.addColorStop(0, "#fffb"); grad.addColorStop(1, "#fff0"); g.fillStyle = grad; g.fillRect(0,0,64,64);
   const puff = new T.CanvasTexture(c);
   const steam = Array.from({ length: 9 }, () => { const s = new T.Sprite(new T.SpriteMaterial({ map: puff, transparent: true, depthWrite: false })); spin.add(s); return s; });
   scene.add(new T.HemisphereLight(col("#fff1dd"), col("#2a1a10"), .25));
@@ -58,7 +58,7 @@ function makeCup(box) {
       const k = (time / 3200 + i / 9) % 1;
       s.position.set(Math.sin(k * 5 + i % 3 * 2) * .14 + (i % 3 - 1) * .3, 1.4 + k * 1.1, 0);
       s.scale.set(.25 + k * .35, .5 + k * .5, 1);
-      s.material.opacity = Math.sin(k * Math.PI) * .22 * Math.max(0, 1 - pitch);
+      s.material.opacity = Math.sin(k * Math.PI) * .42 * Math.max(0, 1 - pitch);
     });
     r.render(scene, cam);
   };
