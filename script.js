@@ -248,13 +248,24 @@ $("#checkout").onsubmit = e => {
     .catch(error => $("#lines").insertAdjacentHTML("beforeend", '<p class="error" role="alert">' + error.message + ' Please call <a href="tel:+916265577208">SORA</a>.</p>'))
     .finally(() => { button.disabled = false; button.textContent = "Place order"; });
 };
+function bookingDateForTime(time) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date()).map(part => [part.type, part.value]));
+  const date = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+  const [hour, minute] = time.split(":").map(Number);
+  if (hour * 60 + minute <= Number(parts.hour) * 60 + Number(parts.minute)) date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10) + `T${time}:00+05:30`;
+}
+
 $("#book").onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
   const button = $("#book button[type=submit]");
   button.disabled = true; button.textContent = "Sending…";
   getSecurityToken()
-    .then(captchaToken => fetch(INTAKE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "booking", name: d.name, phone: d.phone, when: d.when, guests: d.guests, captchaToken }) }))
+    .then(captchaToken => fetch(INTAKE_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "booking", name: d.name, phone: d.phone, when: bookingDateForTime(d.time), guests: d.guests, captchaToken }) }))
     .then(async r => { const data = await r.json(); if (!r.ok) throw new Error(data.error || "Could not send your booking request."); return data; })
     .then(() => { $("#bookMsg").textContent = "Thanks! Your booking request was sent to SORA. The team will call to confirm."; e.target.reset(); })
     .catch(error => { $("#bookMsg").textContent = error.message + " Please call SORA to book."; })
@@ -266,7 +277,7 @@ render();
 function clock() {
   const t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
   $("#clock").textContent = "Indore " + t;
-  $("#status").innerHTML = `<em>${t >= "11:00" || t < "03:00" ? "Open now" : "Closed now"}</em>`;
+  $("#status").innerHTML = `<em>${t < "03:00" ? "Open now" : "Closed now"}</em>`;
 }
 clock(); setInterval(clock, 15000);
 
