@@ -93,7 +93,7 @@ footer .lockup{color:#70412f}
 .booking-time-picker{display:grid;gap:.55rem}
 .booking-time-label{font-size:.85rem;font-weight:600}
 .time-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border-radius:.5rem;padding:.75rem .85rem}
-.booking-time-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-height:14rem;overflow:auto;padding:.15rem}
+.booking-time-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-height:14rem;overflow:auto;overscroll-behavior:contain;padding:.15rem}
 .booking-time-grid[hidden]{display:none}
 .booking-time-grid .time-slot{display:grid;place-content:center;gap:.12rem;min-height:3.25rem;padding:.45rem .25rem;border-radius:.5rem;font:500 1rem var(--d);line-height:1.05}
 .booking-time-grid .time-slot small{font:600 .62rem var(--b);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
