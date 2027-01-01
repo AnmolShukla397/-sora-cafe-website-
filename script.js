@@ -269,6 +269,12 @@ const bookingTimeInput = $("#bookingTime");
 const timeTrigger = $("#timeTrigger");
 const timeSlots = $("#timeSlots");
 const timeSelected = $("#timeSelected");
+timeSlots.addEventListener("wheel", event => {
+  if (event.ctrlKey || timeSlots.scrollHeight <= timeSlots.clientHeight) return;
+  event.preventDefault();
+  const factor = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? timeSlots.clientHeight : 1;
+  timeSlots.scrollTop += event.deltaY * factor;
+}, { passive: false });
 const bookingTimes = [];
 for (let hour = 12; hour <= 23; hour++) bookingTimes.push(hour, hour + 0.5);
 for (let hour = 0; hour < 3; hour++) bookingTimes.push(hour, hour + 0.5);
