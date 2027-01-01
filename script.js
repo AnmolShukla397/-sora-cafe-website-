@@ -255,13 +255,73 @@ function bookingDateForTime(time) {
   }).formatToParts(new Date()).map(part => [part.type, part.value]));
   const date = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
   const [hour, minute] = time.split(":").map(Number);
-  if (hour * 60 + minute <= Number(parts.hour) * 60 + Number(parts.minute)) date.setUTCDate(date.getUTCDate() + 1);
+  const current = Number(parts.hour) * 60 + Number(parts.minute);
+  const selected = hour * 60 + minute;
+  const isAfterMidnightSlot = selected <= 180;
+  const isAfterMidnightNow = current < 180;
+  if (isAfterMidnightSlot ? (!isAfterMidnightNow || selected <= current) : (current >= 720 && selected <= current)) {
+    date.setUTCDate(date.getUTCDate() + 1);
+  }
   return date.toISOString().slice(0, 10) + `T${time}:00+05:30`;
 }
+
+const bookingTimeInput = $("#bookingTime");
+const timeTrigger = $("#timeTrigger");
+const timeSlots = $("#timeSlots");
+const timeSelected = $("#timeSelected");
+const bookingTimes = [];
+for (let hour = 12; hour <= 23; hour++) bookingTimes.push(hour, hour + 0.5);
+for (let hour = 0; hour < 3; hour++) bookingTimes.push(hour, hour + 0.5);
+bookingTimes.push(3);
+bookingTimes.forEach(value => {
+  const minutes = value % 1 ? "30" : "00";
+  const hour = Math.floor(value);
+  const labelHour = hour === 0 || hour === 12 ? 12 : hour > 12 ? hour - 12 : hour;
+  const meridiem = hour < 12 ? "a.m." : "p.m.";
+  const choice = document.createElement("button");
+  choice.className = "time-slot";
+  choice.type = "button";
+  choice.setAttribute("aria-pressed", "false");
+  choice.dataset.time = `${String(hour).padStart(2, "0")}:${minutes}`;
+  choice.innerHTML = `${labelHour}:${minutes} <small>${meridiem}</small>`;
+  timeSlots.append(choice);
+});
+timeTrigger.addEventListener("click", () => {
+  const opening = timeSlots.hidden;
+  timeSlots.hidden = !opening;
+  timeTrigger.setAttribute("aria-expanded", String(opening));
+  if (opening) $("#timeError").textContent = "";
+});
+timeSlots.addEventListener("click", e => {
+  const choice = e.target.closest("[data-time]");
+  if (!choice) return;
+  bookingTimeInput.value = choice.dataset.time;
+  $$("#timeSlots [data-time]").forEach(button => button.setAttribute("aria-pressed", String(button === choice)));
+  timeSelected.textContent = choice.textContent.trim().replace(/\s+/g, " ");
+  timeSlots.hidden = true;
+  timeTrigger.setAttribute("aria-expanded", "false");
+  timeTrigger.focus();
+  $("#timeError").textContent = "";
+});
+$("#book").addEventListener("reset", () => {
+  bookingTimeInput.value = "";
+  timeSelected.textContent = "Choose a time";
+  timeSlots.hidden = true;
+  timeTrigger.setAttribute("aria-expanded", "false");
+  $$("#timeSlots [data-time]").forEach(button => button.setAttribute("aria-pressed", "false"));
+  $("#timeError").textContent = "";
+});
 
 $("#book").onsubmit = e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
+  if (!d.time) {
+    $("#timeError").textContent = "Select a time for your booking.";
+    timeSlots.hidden = false;
+    timeTrigger.setAttribute("aria-expanded", "true");
+    $("#timeSlots [data-time]").focus();
+    return;
+  }
   const button = $("#book button[type=submit]");
   button.disabled = true; button.textContent = "Sending…";
   getSecurityToken()
@@ -277,7 +337,7 @@ render();
 function clock() {
   const t = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" });
   $("#clock").textContent = "Indore " + t;
-  $("#status").innerHTML = `<em>${t < "03:00" ? "Open now" : "Closed now"}</em>`;
+  $("#status").innerHTML = `<em>${t >= "12:00" || t < "03:00" ? "Open now" : "Closed now"}</em>`;
 }
 clock(); setInterval(clock, 15000);
 

@@ -89,3 +89,14 @@ footer .lockup{color:#70412f}
 #tabs button[aria-pressed=true]{background:transparent;color:var(--gold);border-color:var(--gold)}
 
 .binding{position:relative}.turn{position:absolute;inset:auto 22px 22px;z-index:4;display:flex;justify-content:space-between;pointer-events:none}.turn button{pointer-events:auto;width:1.8rem;height:1.8rem;padding:0;border:1px solid #74675c55;border-radius:50%;background:#fffdf0dc;color:#51443a;font-size:1rem;line-height:1;box-shadow:0 1px 4px #39291b22}.turn button:hover{background:#94452b;color:#fff;border-color:#94452b}
+
+.booking-time-picker{display:grid;gap:.55rem}
+.booking-time-label{font-size:.85rem;font-weight:600}
+.time-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border-radius:.5rem;padding:.75rem .85rem}
+.booking-time-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-height:14rem;overflow:auto;padding:.15rem}
+.booking-time-grid[hidden]{display:none}
+.booking-time-grid .time-slot{display:grid;place-content:center;gap:.12rem;min-height:3.25rem;padding:.45rem .25rem;border-radius:.5rem;font:500 1rem var(--d);line-height:1.05}
+.booking-time-grid .time-slot small{font:600 .62rem var(--b);letter-spacing:.08em;text-transform:uppercase;opacity:.72}
+.booking-time-grid .time-slot[aria-pressed="true"] small{color:#fff}
+.booking-time-error{min-height:1em;color:#a64232;font-size:.75rem}
+@media(max-width:540px){.booking-time-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
